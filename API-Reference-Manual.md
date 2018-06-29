@@ -12,8 +12,7 @@ Plays a note on a particular channel. This function combines the [[setKeyOn]], [
 * `octave` - The octave of the note [`0`, `7`]
 * `note` - The note number [`0`, `11`] or `NOTE_C`, `NOTE_CS` throught `NOTE_B`
 
-
-
+<br/>
 ## setEnvelopeScaling
 When enabled scale the duration of the envelope as the frequency rises.
 
@@ -34,7 +33,7 @@ This function alters bit 4 of registers at base address `0x20`.
 ##### See also
 [getEnvelopeScaling](#getenvelopescaling)
 
-
+<br/>
 ## setKeyOn
 Enable or disable audio output on a given channel. When a channel is enabled the attack portion of the channel envelope is triggered and the channel starts to output a tone at the set frequency that rises in volume according to the set attack rate. When disabled the release portion of the envelope is triggered that makes the note fade out at the set release rate until the channel is silent.
 
@@ -51,7 +50,7 @@ Enable or disable audio output on a given channel. When a channel is enabled the
 ##### OPL2 Reference
 This function sets or clears bit 5 of register at base `0xB0`. Note that when [[rhythm mode]] is enabled keyOn of channels 6, 7 and 8 must remain `false` as drum sounds are triggered differently.
 
-
+<br/>
 ## setMaintainSustain
 Alters whether the operator's envelope should maintain sustain level. When enabled the operator will hold the output at sustain level until the release phase of the envelope is triggered by disabling [keyOn](#setkeyon) with `opl2.setKeyOn(ch, false);`. If disabled the release phase of the envelope will trigger immediately after the decay phase. Note that [keyOn](#setkeyon) must still be disabled before triggering the next note.
 
@@ -72,7 +71,7 @@ After `opl2.init()` maintainSustain is `false`.
 ##### OPL2 reference
 This function alters bit 5 of registers at base address `0x20`.
 
-
+<br/>
 ## setMultiplier
 Set the harmonic for the given operator in which it will product sound or modulation in relation to the channel's frequency.
 
@@ -125,7 +124,7 @@ Apply amplitude modulation to a certain channel operator, causing a tremolo effe
 ##### OPL2 reference
 This function alters bit 7 of registers at base address `0x20`. When enabled it applies amplitude modulation to the channel operator. Depth of the amplitude modulation is controlled by bit 7 of register `0xBD`.
 
-
+<br/>
 ## setVibrato
 Apply a frequency modukation to a certain operator, causing a vibrato effect. The depth of the vibrato can either be 7 cent, or 14 cent. This is controlled by [[setDeepVibrato]] which is common to all operators.
 
@@ -143,7 +142,7 @@ Apply a frequency modukation to a certain operator, causing a vibrato effect. Th
 ##### OPL2 reference
 This function alters bit 6 of registers at base address `0x20`. When enabled it will apply a frequency modulation to the channel operator. The amount of the frequency modulation is controlled by bit 6 of register `0xBD`.
 
-
+<br/>
 ## setVolume
 Set the output level of a channel's operator.
 
