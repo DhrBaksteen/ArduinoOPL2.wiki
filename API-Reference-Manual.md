@@ -110,7 +110,7 @@ Set the harmonic for the given operator in which it will product sound or modula
 ##### See also
 
 ## setTremolo
-Apply amplitude modulation to a certain channel operator, causing a tremolo effect. The depth of the tremolo can either be 1 dB, or 4.8 dB. This is controlled by [[setDeepTremolo]] and is common to all operators.
+Apply amplitude modulation to a certain channel operator, causing a tremolo effect. The depth of the tremolo can either be 1 dB, or 4.8 dB. This is controlled by [[setDeepTremolo]] which is common to all operators.
 
 ##### Prototype
 `byte setTremolo(byte channel, byte operatorNum, bool enable)`
@@ -128,7 +128,7 @@ This function alters bit 7 of registers at base address `0x20`. When enabled it 
 
 
 ## setVibrato
-Apply a frequency modukation to a certain operator, causing a vibrato effect. The depth of the vibrato can either be 7 cent, or 14 cent. This is controlled by [[setDeepVibrato]] and is common to all operators.
+Apply a frequency modukation to a certain operator, causing a vibrato effect. The depth of the vibrato can either be 7 cent, or 14 cent. This is controlled by [[setDeepVibrato]] which is common to all operators.
 
 ##### Prototype
 `byte setVibrato(byte channel, byte operatorNum, bool enable)`
