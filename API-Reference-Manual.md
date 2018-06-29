@@ -1,6 +1,5 @@
 # API Reference Manual
 This section describes all API functions that the OPL2 library has to offer and their effects on the YM3812 if applicable.
-[playNote](#playNote)
 
 ## playNote
 Plays a note on a particular channel. This function combines the [[setKeyOn]], [[setBlock]] and [[setFNumber]] functions into a single convenient function to play a note. It disables output on the given channel, sets the block number (octave) and frequency of the note and enables channel output to trigger playing the note. 
@@ -33,7 +32,7 @@ When enabled scale the duration of the envelope as the frequency rises.
 This function alters bit 4 of registers at base address `0x20`.
 
 ##### See also
-[getEnvelopeScaling](#getEnvelopeScaling)
+[getEnvelopeScaling](#getenvelopescaling)
 
 
 ## setKeyOn
@@ -54,7 +53,7 @@ This function sets or clears bit 5 of register at base `0xB0`. Note that when [[
 
 
 ## setMaintainSustain
-Alters whether the operator's envelope should maintain sustain level. When enabled the operator will hold the output at sustain level until the release phase of the envelope is triggered by disabling [keyOn](#setKeyOn) with `opl2.setKeyOn(ch, false);`. If disabled the release phase of the envelope will trigger immediately after the decay phase. Note that [keyOn](#setKeyOn) must still be disabled before triggering the next note.
+Alters whether the operator's envelope should maintain sustain level. When enabled the operator will hold the output at sustain level until the release phase of the envelope is triggered by disabling [keyOn](#setkeyon) with `opl2.setKeyOn(ch, false);`. If disabled the release phase of the envelope will trigger immediately after the decay phase. Note that [keyOn](#setkeyon) must still be disabled before triggering the next note.
 
 ##### Prototype
 `byte setMaintainSustain(byte channel, byte operatorNum, bool enable)`
