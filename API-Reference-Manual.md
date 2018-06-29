@@ -54,7 +54,7 @@ This function sets or clears bit 5 of register at base `0xB0`. Note that when [[
 
 
 ## setMaintainSustain
-Alters whether the operator's envelope should maintain sustain level. When enabled the operator will hold the output at sustain level until the release phase of the envelope is triggered by disabling [keyOn](#setKeyOn) with `opl2.setKeyOn(ch, false);`. If disabled the release phase of the envelope will trigger immediately after the decay phase. Note that [keyOn](#setKeyOn) must still be disabled in this case before triggering the next note.
+Alters whether the operator's envelope should maintain sustain level. When enabled the operator will hold the output at sustain level until the release phase of the envelope is triggered by disabling [keyOn](#setKeyOn) with `opl2.setKeyOn(ch, false);`. If disabled the release phase of the envelope will trigger immediately after the decay phase. Note that [keyOn](#setKeyOn) must still be disabled before triggering the next note.
 
 ##### Prototype
 `byte setMaintainSustain(byte channel, byte operatorNum, bool enable)`
