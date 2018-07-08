@@ -1,4 +1,3 @@
-# API Reference Manual
 This section describes all API functions that the OPL2 library has to offer and their effects on the YM3812 if applicable.
 
 ## playNote
@@ -161,7 +160,25 @@ Set the output level of a channel's operator.
 Sets the output level of an operator in bits 0 - 5 of register at base `0x40`. For some reason a value of 0 is loadest and 63 is silent.
 
 
+## setWaveForm
+Select the waveform to use for a certain channel operator. To take effect waveform selection must be enabled with `setWaveFormSelect` as well.
 
+##### Prototype
+`byte setWaveForm(byte channel, byte operatorNum, byte waveForm)`
+
+##### Arguments
+* `channel` - Index of the channel to change waveform [`0`, `8`]
+* `operatorNum` - The operator for which to change the waveform `OPERATOR1` / `MODULATOR` or `OPERATOR2` / `CARRIER`
+* `waveForm` - The wavefor to set for the operator [`0`, `3`]
+
+##### Returns
+`byte` - The OPL2 register that was changed [`0xE0`, `0xF5`]
+
+##### OPL2 Reference
+If waveform selection is enabled by bit 5 of register `0x01` then the waveform set in the registers at base address `0xE0` will be used as output waveform of the operator. When waveform selection is disabled then all operators will use a sine wave as if setting the operator wave form to `0x00`.
+
+##### See also
+`setWaveFormSelect`
 
 
 
