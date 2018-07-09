@@ -8,5 +8,7 @@ The OPL2 Audio Board can be used together with a lot of development platforms. B
 <tr><td>Teensy++ 2.0</td><td>9 (C6)</td><td>22 (B2)</td><td>10 (C0)</td><td>21 (B1)</td><td>8 (E0)</td></tr>
 <tr><td>Teensy LC, 3.0 and later</td><td>9</td><td>11</td><td>10</td><td>13</td><td>8</td></tr>
 <tr><td>Node mcu</td><td colspan="5"></td></tr>
-<tr><td>Raspberry Pi / Orange Pi</td><td>16</td><td>19</td><td>12</td><td>23</td><td>18</td></tr>
+<tr><td>Raspberry Pi / Orange Pi<sup>*</sup></td><td>16</td><td>19</td><td>12</td><td>23</td><td>18</td></tr>
 </table>
+
+<sup>*</sup>On Raspberry Pi and Orange Pi the 5v and GND pins are located at pin 2 and 6 respectively of the GPIO header. You can also run `./connecting` to get the pinout specifically for your Pi.
