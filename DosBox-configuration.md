@@ -9,6 +9,9 @@ After installing the sketch you should see that an audio device called 'OPL2 Aud
 
 ## Configuring DosBox
 1. We need to find the MIDI device id of the OPL2 board. Open DosBox and run `z:\mixer /listmidi`. This should show you what MIDI devices are available on your system and the OPL2 board should be one of them. Remember the number in front of the device. If you are using Linux or OS X run `pmidi -l` in the console.
+
+   [[/images/listmidi.png]]
+
 2. Now open your DosBox configuration file and look for the `[midi]` section. We need to alter the following:
    * `mpu401=uart`
    * `mididevice=win32`, or what MIDI device is more appropriate for your OS
