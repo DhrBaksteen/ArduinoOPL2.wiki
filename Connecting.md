@@ -17,4 +17,4 @@ The OPL2 Audio Board can be used together with a lot of development platforms. B
 <sup>2</sup> - On Raspberry Pi and Orange Pi the 5v and GND pins are located at pin 2 and 6 respectively of the GPIO header. You can also run `./connecting` to get the pinout specifically for your Pi. By default SPI is disabled on most PIs. You can enable it in config by running `sudo raspi-config` and enabling SPI in the 'Interfacing Options' menu.
 
 <sup>3</sup> - On NodeMCU you need to manually configure the `Reset`, `A0` and `Latch` pins. For example you can use digital pins 
-`2`, `4` and `0` for this. This corresponds to pins `D4`, `D3` and `D4` on the NodeMCU respectively.
+`2`, `4` and `0` for this. This corresponds to pins `D4`, `D2` and `D3` on the NodeMCU respectively.
