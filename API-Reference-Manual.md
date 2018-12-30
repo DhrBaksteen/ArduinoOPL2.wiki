@@ -13,6 +13,329 @@ Plays a note on a particular channel. This function combines the [`setKeyOn`](#s
 
 
 
+## getRegister
+Get the current value of one of the OPL2 registers.
+
+##### Prototype
+`byte getRegister(byte reg)`
+
+##### Arguments
+* `reg` - The register to query [`0x00`, `0xFF`]
+
+##### Returns
+`byte` - The current value of the requested OPL2 register. 
+
+##### See also
+[`setRegister`](#setRegister)
+
+
+
+
+## getAttack
+Get the attch rate of the given channel and operator. The higher the value the faster the attack.
+
+##### Prototype
+`byte getAttack(byte channel, byte operatorNum)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+* `operatorNum` - The operator for which to set attack rate `OPERATOR1` / `MODULATOR` or `OPERATOR2` / `CARRIER`
+
+##### Returns
+`byte` - The attack rate of the operator [`0`, `15`]
+
+##### See also
+[`setAttack`](#setAttack), [`getDecay`](#getDecay), [`getSustain`](#getSustain), [`getRelease`](#getRelease)
+
+
+
+## getBlock
+Get the current frequency block for the given channel. This is sometimes interpreted as the current octave. The frequency block determines the frequency range of the F-numbers.
+
+##### Prototype
+`byte getBlock(byte channel)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+
+##### Returns
+`byte` - The current frequency block of the channel [`0`, `7`]
+
+<table>
+<tr><th>Block</th><th>F-num=1</th><th>F-num=1023</th><th>F-num interval</th>
+<tr><th>0</th><td>0.047 Hz</td><td>48.503 Hz</td><td>0.048 Hz</td></tr>
+<tr><th>1</th><td>0.094 Hz</td><td>97.006 Hz</td><td>0.095 Hz</td></tr>
+<tr><th>2</th><td>0.189 Hz</td><td>194.013 Hz</td><td>0.190 Hz</td></tr>
+<tr><th>3</th><td>0.379 Hz</td><td>388.026 Hz</td><td>0.379 Hz</td></tr>
+<tr><th>4</th><td>0.758 Hz</td><td>776.053 Hz</td><td>0.759 Hz</td></tr>
+<tr><th>5</th><td>1.517 Hz</td><td>1552.107 Hz</td><td>1.517 Hz</td></tr>
+<tr><th>6</th><td>3.034 Hz</td><td>3104.215 Hz</td><td>3.034 Hz</td></tr>
+<tr><th>7</th><td>6.068 Hz</td><td>6208.431 Hz</td><td>6.069 Hz</td></tr>
+</table>
+
+##### See also
+[`setBlock`](#setBlock), [`getFrequencyBlock`](#getFrequencyBlock), [`getFNumber`](#getFNumber), [`getFrequency`](#getFrequency), [`getFrequencyStep`](#getFrequencyStep)
+
+
+
+## getDecay
+Get the decay rate of the given channel and operator. The higher the value the faster the decay to sustain level.
+
+##### Prototype
+`byte getDecay(byte channel, byte operatorNum)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+* `operatorNum` - The operator for which to set attack rate `OPERATOR1` / `MODULATOR` or `OPERATOR2` / `CARRIER`
+
+##### Returns
+`byte` - The decay rate of the operator [`0`, `15`]
+
+##### See also
+[`setDecay`](#setDecay), [`setAttack`](#setAttack), [`getSustain`](#getSustain), [`getRelease`](#getRelease)
+
+
+
+## getFNumber
+Get the frequency number for the given channel.
+
+##### Prototype
+`short getFNumber(byte channel)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+
+##### Returns
+`short` - The frequenct number [`0`, `1023`]
+
+##### See also
+[`setFNumber`](#setFNumber), [`getFrequency`](#getFrequency), [`getBlock`](#getBlock), [`getFrequencyBlock`](#getFrequencyBlock)
+
+
+
+
+## getFrequency
+Get the frequency of the given channel based on the current block and F-number.
+
+##### Prototype
+`float getFrequency(byte channel)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+
+##### Returns
+`float` - The frequency of the given channel
+
+##### See also
+[`setFrequency`](#setFrequency), [`getFNumber`](#getFNumber), [`getBlock`](#getBlock), [`getFrequencyBlock`](#getFrequencyBlock), [`getFrequencyStep`](#getFrequencyStep)
+
+
+
+
+## getFrequencyBlock
+Get the block number that is appropriate for the given frequency. This block number can then be set using [`setBlock`](#setBlock).
+
+##### Prototype
+`byte getFrequencyBlock(float frequency)`
+
+##### Arguments
+* `frequency` - The desired frequency for which we want to know the block number
+
+##### Returns
+`byte` - The block number to use for the given frequency [`0`, `7`]
+
+##### See also
+[`setBlock`](#setBlock), [`setFNumber`](#setFNumber), [`setFrequency`](#setFrequency), [`getFrequencyStep`](#getFrequencyStep)
+
+
+
+
+## getFrequencyFNumber
+Get the F-number to play a given frequency on a channel. The F-number that is returned depends on the current frequency block of the given channel that was set prior using [`setBlock`](#setBlock). The F-number that is returned can be played using [`setFNumber`](#setFNumber).
+
+##### Prototype
+`short getFrequencyFNumber(byte channel, float frequency)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+* `frequency` - The desired frequency for which we want to know the block number
+
+##### Returns
+`short` - The F-number of the given frequency [`0`, `1023`]
+
+##### See also
+[`setFNumber`](#setFNumber), [`getFNumber`](#getFNumber), [`getBlock`](#getBlock), [`getFrequencyBlock`](#getFrequencyBlock), [`getFrequencyStep`](#getFrequencyStep)
+
+
+
+
+## getFrequencyStep
+Get the difference in frequency (Hz) between two F-numbers on the given channel. This depends on the current frequency block of the given channel that was set prior using [`setBlock`](#setBlock).
+
+##### Prototype
+`float getFrequencyStep(byte channel)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+
+##### Returns
+`float` - The difference in frequency between F-number step
+
+##### See also
+[`getFrequencyFNumber`](#getFrequencyFNumber), [`getFrequencyBlock`](#getFrequencyBlock), [`getFrequency`](#getFrequency), [`getFNumber`](#getFNumber), [`getBlock`](#getBlock)
+
+
+
+
+## getMaintainSustain
+Returns whether sustain is enabled on the given channel and operator. If sustain is enabled then [`setSustain`](#setSustain) can be used to define a sustain level of an operator and the operator will remain at sustain level until the key is set to off with [`setKeyOn (false)`](#setKeyOn). If disabled the the operator will immediatel jump to the release portion of the envelope after release.
+
+##### Prototype
+`bool getMaintainSustain(byte channel, byte operatorNum)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+* `operatorNum` - The operator for which to set attack rate `OPERATOR1` / `MODULATOR` or `OPERATOR2` / `CARRIER`
+
+##### Returns
+`bool` - If `true` then sustain is enabled on the operator
+
+##### See also
+[`setMaintainSustain`](#setMaintainSustain), [`setSustain`](#setSustain), [`setKeyOn`](#setKeyOn)
+
+
+
+
+## getNoteFNumber
+Get the appropriate F-number fot the given note. This function assumes that block numbers are interpreted as octave.
+
+##### Prototype
+`short getNoteFNumber(byte note)`
+
+##### Arguments
+* `note` - The not index [`0`, `11`] where `0` is a C, `1` is a C# and `11` is a B.
+
+##### Returns
+`short` - The F-number of the note [`0`, `1023`]
+
+##### See also
+[`getFrequencyFNumber`](#getFrequencyFNumber), [`playNote`](#playNote)
+
+
+
+
+## getRelease
+Get the release rate of the given channel and operator. The higher the value the quicker the release.
+
+##### Prototype
+`byte getRelease(byte channel, byte operatorNum)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+* `operatorNum` - The operator for which to set attack rate `OPERATOR1` / `MODULATOR` or `OPERATOR2` / `CARRIER`
+
+##### Returns
+`byte` - The release rate of the operator
+
+##### See also:
+[`setRelease`](#setRelease), [`setAttack`](#setAttack), [`getDecay`](#getDecay), [`getSustain`](#getSustain)
+
+
+
+
+## getSustain
+Get the sustain level of the given channel and operator. The lower the sustain value the louder the sound. Note that in order for the OPL2 to apply a sustain the sustain bit of the operator must be set using [`setMaintainSustain`](#setMaintainSustain).
+
+##### Prototype
+`byte getSustain(byte channel, byte operatorNum)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+* `operatorNum` - The operator for which to set attack rate `OPERATOR1` / `MODULATOR` or `OPERATOR2` / `CARRIER`
+
+##### Returns
+`byte` - The sustain level of the operator
+
+##### See also
+[`setSustain`](#setSustain), [`getMaintainSustain`](#getMaintainSustain), [`setAttack`](#setAttack), [`getDecay`](#getDecay), [`getRelease`](#getRelease)
+
+
+
+
+## getTremolo
+Returns whether tremolo is enabled on the given channel and operator.
+
+##### Prototype
+`bool getTremolo(byte channel, byte operatorNum)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+* `operatorNum` - The operator for which to set attack rate `OPERATOR1` / `MODULATOR` or `OPERATOR2` / `CARRIER`
+
+##### Returns
+`bool` - If `true` then tremolo is enabled
+
+##### See also
+[`setTremolo`](#setTremolo), [`getDeepTremolo`](#getDeepTremolo), [`getVibrato`](#getVibrato)
+
+
+
+
+## getVibrato
+Returns whether vibrato is enabled on the given channel and operator.
+
+##### Prototype
+`bool getVibrato(byte channel, byte operatorNum)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+* `operatorNum` - The operator for which to set attack rate `OPERATOR1` / `MODULATOR` or `OPERATOR2` / `CARRIER`
+
+##### Returns
+`bool` - If `true` then vibrato is enabled
+
+##### See also
+[`setVibrato`](#setVibrato), [`getDeepVibrato`](#getDeepVibrato), [`getTremolo`](#getTremolo)
+
+
+
+
+## getWaveForm
+Return the currently selected waveform for the given channel and operator. Note that the waveform select bit must be enabled on the OPL2 using [`setWaveFormSelect`](#setWaveFormSelect) to allow for different waveforms per operator.
+
+##### Prototype
+`byte getWaveForm(byte channel, byte operatorNum)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+* `operatorNum` - The operator for which to set attack rate `OPERATOR1` / `MODULATOR` or `OPERATOR2` / `CARRIER`
+
+##### Returns
+`byte` - The currently selected wave form for the operator
+
+<table>
+<tr><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+<tr><td>[[/images/waveform_0.png|height=48px]]</td><td>[[/images/waveform_1.png|height=48px]]</td><td>[[/images/waveform_2.png|height=48px]]</td><td>[[/images/waveform_3.png|height=48px]]</td></tr>
+</table>
+
+##### See also
+[`setWaveForm`](#setWaveForm), [`getWaveFormSelect`](#getWaveFormSelect)
+
+
+
+## getWaveFormSelect
+Returns whether waveform selection is enabled on the OPL2. If `true` then [`setWaveForm`](#setWaveForm) can be used to select different waveforms per operator. If `false` then all operators will use a sinewave.
+
+##### Prototype
+`bool getWaveFormSelect()`
+
+##### Returns
+`bool` - Is waveform selection currently enabled?
+
+##### See also
+[`setWaveFormSelect`](#setWaveFormSelect), [`getWaveForm`](#getWaveForm)
+
+
 
 ## setAttack
 Set the attack rate of a channel operator. This defines the time it takes for the operator's output level to rise from 0 to maximum. The attack portion of the envelope is triggered when [keyOn](#setkeyon) of a channel is set to `true`.
@@ -387,23 +710,3 @@ This function alters bit 5 of register `0x01` to enable or disable waveform sele
 
 ##### See also
 [`getWaveFormSelect`](#getwaveformselect), [`setWaveForm`](#setwaveform)
-
-
-
-
-## Template
-
-##### Prototype
-``
-
-##### Arguments
-* `channel` - Index of the channel to enable or disable [`0`, `8`]
-* `operatorNum` - The operator for which to set vibrato `OPERATOR1` / `MODULATOR` or `OPERATOR2` / `CARRIER`
-* `keyOn` - Boolean value that enables audio output on the given channel when `true`
-
-##### Returns
-`byte` - The OPL2 register that was changed [`0xB0`, `0xB8`]
-
-##### OPL2 Reference
-
-##### See also
