@@ -96,6 +96,107 @@ Get the decay rate of the given channel and operator. The higher the value the f
 
 
 
+## getDeepTremolo
+Returns whether deep tremolo is enabled. This is a chip-wide setting that applies to all operators. When disabled tremolo depth is 1.0 dB, when deep tremolo is enabled its depth will be 4.8 dB.
+
+##### Prototype
+`bool getDeepTremolo()`
+
+##### Returns
+`bool` - If `true` then deep tremolo applies for all operators
+
+##### See also
+[`setDeepTremolo`](#setDeepTremolo), [`getTremolo`](#getTremolo), [`getDeepVibrato`](#getDeepVibrato)
+
+
+
+
+## getDeepVibrato
+Returns whether deep vibrato is enabled. This is a chip-wide setting that applies to all operators. When disabled vibrato will be 7/100 semi-tones, when enabled it will be doubled to 14/100 semi-tones.
+
+##### Prototype
+`bool getDeepVibrato()`
+
+##### Returns
+`bool` - When `true` then deep vibrato is enabled for all operators
+
+##### See also
+[`setDeepVibrato`](#setDeepVibrato), [`getVibrato`](#getVibrato), [`getDeepTremolo`](#getDeepTremolo)
+
+
+
+
+## getDrums
+Returns a value that indicates what drums are active. In order to play drum sounds the OPL2 must be set into percussive mode first using [`setPercussive`](#setPercussive).
+
+##### Prototype
+`byte getDrums()`
+
+##### Returns
+<table>
+	<tr><th>Bit</th><th>Bit mask</th><th>Value</th><th>Drum sound</th></tr>
+	<tr><th>0</th><td>`DRUM_HI_HAT`</td><td>`0x01`</td><td>Hi hat</td></tr>
+	<tr><th>1</th><td>`DRUM_CYMBAL`</td><td>`0x02`</td><td>Cymbal</td></tr>
+	<tr><th>2</th><td>`DRUM_TOM`</td><td>`0x04`</td><td>Tom tom</td></tr>
+	<tr><th>3</th><td>`DRUM_SNARE`</td><td>`0x08`</td><td>Snare drum</td></tr>
+	<tr><th>4</th><td>`DRUM_BASS`</td><td>`0x10`</td><td>Bass drum</td></tr>
+</table>
+
+##### See also
+[`setDrums`](#setDrums), [`getPercussive`](#getPercussive)
+
+
+
+
+## getEnvelopeScaling
+Returns wheter envelope scaling is enabled. When enabled the duration of the envelope will be shorter as the frequency of the operator increases.
+
+##### Prototype
+`bool getEnvelopeScaling(byte channel, byte operatorNum)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+* `frequency` - The desired frequency for which we want to know the block number
+
+##### Returns
+`bool` - If `true` then envelope scaling is enabled
+
+##### See also
+[`setEnvelopeScaling`](#setEnvelopeScaling)
+
+
+
+
+## getFeedback
+Get the feedback modulation factor for the given channel. When set to a value greater than 0 ten operator 1 will send part of its otput back into itself.
+
+##### Prototype
+`byte getFeedback(byte channel)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+
+##### Returns
+`byte` - Feedback modulation factor of the given channel
+
+<table>
+	<tr><th>Value</th><th>Factor</th></tr>
+	<tr><th>0</th><td>0</td></tr>
+	<tr><th>1</th><td>π/16</td></tr>
+	<tr><th>2</th><td>π/8</td></tr>
+	<tr><th>3</th><td>π/4</td></tr>
+	<tr><th>4</th><td>π/2</td></tr>
+	<tr><th>5</th><td>π</td></tr>
+	<tr><th>6</th><td>2π</td></tr>
+	<tr><th>7</th><td>4π</td></tr>
+</table>
+
+##### See also
+[`setFeedback`](#setFeedback)
+
+
+
+
 ## getFNumber
 Get the frequency number for the given channel.
 
@@ -187,6 +288,24 @@ Get the difference in frequency (Hz) between two F-numbers on the given channel.
 
 
 
+## getKeyOn
+Returns whether the channel is currently generating a sound.
+
+##### Prototype
+`bool getKeyOn(byte channel)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+
+##### Returns
+`bool` - If `true` then the given channel is generating sound, if `false` then the channel is in the release portion of its envelope or silent
+
+##### See also
+[`setKeyOn`](#setKeyOn)
+
+
+
+
 ## getMaintainSustain
 Returns whether sustain is enabled on the given channel and operator. If sustain is enabled then [`setSustain`](#setSustain) can be used to define a sustain level of an operator and the operator will remain at sustain level until the key is set to off with [`setKeyOn (false)`](#setKeyOn). If disabled the the operator will immediatel jump to the release portion of the envelope after release.
 
@@ -206,6 +325,25 @@ Returns whether sustain is enabled on the given channel and operator. If sustain
 
 
 
+## getMultiplier
+Get the frequency multiplication factor of the given channel and operator.
+
+##### Prototype
+`byte getMultiplier(byte channel, byte operatorNum)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+* `operatorNum` - The operator for which to set attack rate `OPERATOR1` / `MODULATOR` or `OPERATOR2` / `CARRIER`
+
+##### Returns
+`byte` - The F-number multiplication factor (a value of `0` gives a 0.5 multiplication)
+
+##### See also
+[`setMultiplier`](#setMultiplier), [`setFNumber`](#setFNumber)
+
+
+
+
 ## getNoteFNumber
 Get the appropriate F-number fot the given note. This function assumes that block numbers are interpreted as octave.
 
@@ -220,6 +358,40 @@ Get the appropriate F-number fot the given note. This function assumes that bloc
 
 ##### See also
 [`getFrequencyFNumber`](#getFrequencyFNumber), [`playNote`](#playNote)
+
+
+
+
+## getPercussion
+Returns whether percussion mode is currently enabled or not. When enabled [`setDrums`](#setDrums) can be used to play various drum sounds, but the number of available channels will drop from 9 to 6 as the OPL2 requires 6 operators to produce the drum sounds.
+
+##### Prototype
+`bool getPercussion()`
+
+##### Returns
+`bool` - When `true` then the OPL2 is in percussive mode, if `false` then the OPL2 is in melodic mode
+
+##### See also
+[`setPercussion`](#setPercussion), [`setDrums`](#setDrums)
+
+
+
+
+## getRegisterOffset
+Returns the register offset to be added to the base address for the given chanel and operator.
+
+##### Prototype
+`byte getRegisterOffset(byte channel, byte operatorNum)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+* `operatorNum` - The operator for which to set attack rate `OPERATOR1` / `MODULATOR` or `OPERATOR2` / `CARRIER`
+
+##### Returns
+`byte` - The offset to the operators register [`0x00`, `0x15`]
+
+##### See also
+[`setRegister`](#setRegister)
 
 
 
@@ -243,6 +415,33 @@ Get the release rate of the given channel and operator. The higher the value the
 
 
 
+## getScalingLevel
+Get the key scale level of the given channel and operator. This determines the attenuation of the output level as the frequency of an operator increases.
+
+##### Prototype
+`byte getScalingLevel(byte channel, byte operatorNum)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+* `operatorNum` - The operator for which to set attack rate `OPERATOR1` / `MODULATOR` or `OPERATOR2` / `CARRIER`
+
+##### Returns
+`byte` - Key scaling level of the given operator [`0`, `3`]
+
+<table>
+	<tr><th>Value</th><th>Attenuation</th></tr>
+	<tr><th>0</th><td>0</td></tr>
+	<tr><th>1</th><td>3.0 dB / Block</td></tr>
+	<tr><th>2</th><td>1.5 dB / Block</td></tr>
+	<tr><th>3</th><td>6.0 dB / Block</td></tr>
+</table>
+
+##### See also
+[`setScalingLevel`](#setScalingLevel)
+
+
+
+
 ## getSustain
 Get the sustain level of the given channel and operator. The lower the sustain value the louder the sound. Note that in order for the OPL2 to apply a sustain the sustain bit of the operator must be set using [`setMaintainSustain`](#setMaintainSustain).
 
@@ -258,6 +457,24 @@ Get the sustain level of the given channel and operator. The lower the sustain v
 
 ##### See also
 [`setSustain`](#setSustain), [`getMaintainSustain`](#getMaintainSustain), [`setAttack`](#setAttack), [`getDecay`](#getDecay), [`getRelease`](#getRelease)
+
+
+
+
+## getSynthMode
+Returns whether the given channel is using additive synth of frequency modulation.
+
+##### prototype
+`bool getSynthMode(byte channel)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+
+##### Returns
+`bool` - When `true` the channel is in additive synth mode, if `false` it is in frequency modulation mode
+
+##### See also
+[`setSynthMode`](#setSynthMode)
 
 
 
@@ -300,6 +517,25 @@ Returns whether vibrato is enabled on the given channel and operator.
 
 
 
+## getVolume
+Get the volume of the given channel and operator. For the volume; the lower the value, the greater the volume.
+
+##### Prototype
+`byte getVolume(byte channel, byte operatorNum)`
+
+##### Arguments
+* `channel` - Index of the channel for which to set attack rate [`0`, `8`]
+* `operatorNum` - The operator for which to set attack rate `OPERATOR1` / `MODULATOR` or `OPERATOR2` / `CARRIER`
+
+##### Returns
+`byte` - The volume of the given operator [`0`, `63`]. The lower the value, the louder the volume.
+
+##### See also
+[`setVolume`](#setVolume)
+
+
+
+
 ## getWaveForm
 Return the currently selected waveform for the given channel and operator. Note that the waveform select bit must be enabled on the OPL2 using [`setWaveFormSelect`](#setWaveFormSelect) to allow for different waveforms per operator.
 
@@ -334,6 +570,7 @@ Returns whether waveform selection is enabled on the OPL2. If `true` then [`setW
 
 ##### See also
 [`setWaveFormSelect`](#setWaveFormSelect), [`getWaveForm`](#getWaveForm)
+
 
 
 
