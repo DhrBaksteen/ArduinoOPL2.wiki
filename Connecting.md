@@ -1,4 +1,4 @@
-The OPL2 Audio Board can be used together with a lot of development platforms. Below you will find how to connect the OPL2 board to your platform of choice.
+The OPL2 Audio Board can be used together with a lot of development platforms. Below you will find how to connect the OPL2 board to your platform of choice. Don't forget to also connect the +5v and GND!
 
 <table>
 <tr><th>Board type</th><th>A0<sup>1</sup></th><th>Data</th><th>Latch<sup>1</sup></th><th>Shift</th><th>Reset<sup>1</sup></th></th>
