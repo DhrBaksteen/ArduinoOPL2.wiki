@@ -8,7 +8,7 @@ To configure the OPL3 Bank Editor for use with the OPL2 Audio Board:
 2. Start the OPL3 Bank Editor (use administrator rights).
 3. Click the _Settings_ menu and select _Choose chip emulator_ 🡒 _Serial port OPL interface_.
 4. Again open the _Settings_ menu and select _Hardware OPL..._
-5. In the dialog that opens select the serial port of your Arduino or (other development board) that has the OPL2 Audio Board connected.
+5. In the dialog that opens select the serial port of your Arduino that has the OPL2 Audio Board connected.
 6. The baud rate should be set to 115200.
 
 ## Usage
