@@ -1,5 +1,6 @@
 The OPL3 Duo board is backward compatible with the OPL2 Audio board. However with the current hardware and software there are two simple steps that you need to go through before the OPL2 Audio Board examples will work on your OPL3 Duo.
 
+
 ## 1. Constructor
 The OPL2 Audio board has different default connections from the OPL3 Duo. Therefore we must change the pinout when we create the OPL2 library instance to tell the library we're going to be using different pins.
 ### Hardware solution
@@ -17,6 +18,7 @@ This creates an instance of the OPL2 library with the default pinout. To make it
 OPL2 opl2(9, 8, 10);
 ```
 Now you can connect the OPL3 Duo board as you usually would.
+
 
 ## 2. Address lines
 There are two address lines, A1 and A2, that the OPL2 Audio Board does not have. Therefore we must put these line into a fixed state if we want to run the OPL2 Audio Board examples as to not 'confuse' the OPL3 Duo.
