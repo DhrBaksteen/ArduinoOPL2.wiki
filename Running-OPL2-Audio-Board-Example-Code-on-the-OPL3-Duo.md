@@ -1,4 +1,3 @@
-# Running OPL2 Audio Board Example Code on the OPL3 Duo
 The OPL3 Duo board is backward compatible with the OPL2 Audio board. However with the current hardware and software there are two simple steps that you need to go through before the OPL2 Audio Board examples will work on your OPL3 Duo.
 
 ## 1. Constructor
