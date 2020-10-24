@@ -21,7 +21,7 @@ Now you can connect the OPL3 Duo board as you usually would.
 ## 2. Address lines
 There are two address lines, A1 and A2, that the OPL2 Audio Board does not have. Therefore we must put these line into a fixed state if we want to run the OPL2 Audio Board examples as to not 'confuse' the OPL3 Duo.
 ### Hardware solution
-The simplest way to do this is to connect both the A1 and A2 line to GND. No code changes are needed.
+The simplest way to do this is to connect both the A1 and A2 line to GND. No code changes are needed and you can use the two free Arduino pins for your project.
 ### Software solution
 You can also fix it in the software, but then you must keep A1 and A2 connected to the Arduino. In that case you add the following lines of code above `OPL2.begin();` in the ` setup()` function of the example:
 ``` c++
