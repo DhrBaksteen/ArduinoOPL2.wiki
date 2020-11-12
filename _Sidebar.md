@@ -7,7 +7,7 @@
 1. Constructors and initialization
 2. Utility functions and helpers
 3. Instrument functions
-4. Register getters and setters
+4. [Register getters and setters](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/API-Reference---Register-getters-and-setters)
 6. OPL3Duo extensions
 5. Low level access
 
