@@ -14,6 +14,7 @@
 ## Project references
 1. [Running OPL2 Audio Board example code on your OPL3 Duo!](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/Running-OPL2-Audio-Board-Example-Code-on-the-OPL3-Duo)
 2. In-depth OPL2 and OPL3 programming guide
-2. [Working with instruments](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/Working-with-Instruments)
-3. [Using the OPL3BankEditor](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/Using-the-OPL3-Bank-Editor)
-4. [DosBox configuration](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/DosBox-configuration)
+3. Making a sound
+4. [Working with instruments](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/Working-with-Instruments)
+5. [Using the OPL3BankEditor](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/Using-the-OPL3-Bank-Editor)
+6. [DosBox configuration](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/DosBox-configuration)
