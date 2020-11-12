@@ -56,7 +56,7 @@ Reset the OPL2 and clear internal registers. This stops all sound and resets the
 
 
 ## createShadowRegisters
-    void OPL2 createShadowRegisters();
+    void OPL2::createShadowRegisters();
 
 This function sets aside a portion of SRAM that will contain a copy of the OPL2 registers. The library uses these registers when reading register values or when changing register values through the getter and setter functions. This function is called from [`begin()`](#begin). Normally you wouldn't call this function.
 <details>
