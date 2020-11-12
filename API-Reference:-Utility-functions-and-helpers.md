@@ -1,5 +1,5 @@
-## OPL2::getNumChannels
-    byte getNumChannels();
+## getNumChannels
+    byte OPL2::getNumChannels();
 
 Get the number of channels for the OPL chip you're using. This gives you the `MAX_CHANNEL` as `getNumChannels() - 1`.
 <details>
