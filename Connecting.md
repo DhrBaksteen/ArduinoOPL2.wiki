@@ -12,7 +12,7 @@ The OPL2 Audio Board can be used together with a lot of development platforms. B
 <tr><td>BBC Microbit</td><td>9</td><td>15</td><td>10</td><td>13</td><td>8</td></tr>
 </table>
 
-<sup>1</sup> - The OPL2 Audio Board works on either 5v or 3.3v. Make sure that the VCC matches with the logic level voltage of your development board. For example 5v for Arduino and 3.3v for Teensy or Raspberry Pi.
+<sup>1</sup> - The OPL2 Audio Board works on either 5v or 3.3v. Make sure that the VCC voltage matches with the logic level voltage of your development board. For example 5v for Arduino and 3.3v for Teensy or Raspberry Pi.
 
 <sup>2</sup> - Pins `A0`, `Latch` and `Reset` can be remapped to other digital IO pins when you initialize the library. Pin numbers shown here are library defaults.
 
