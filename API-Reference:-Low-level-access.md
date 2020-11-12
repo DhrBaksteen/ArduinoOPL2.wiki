@@ -136,7 +136,7 @@ Get the value of an operator register from the shadow registers.
 
 
 
-** setOperatorRegister
+## setOperatorRegister
     void OPL2::setOperatorRegister(byte baseRegister, byte channel, byte op, byte value);
 
 Set the value for the given operator register in the shadow registers and write it to the chip.
