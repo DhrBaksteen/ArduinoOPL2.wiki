@@ -1,0 +1,19 @@
+## Basics
+1. OPL2 Audio Board assembly guide
+2. Connecting the OPL2 Audio Board
+3. Connecting the OPL3 Duo!
+
+## API References
+1. Constructors and initialization
+2. Utility functions and helpers
+3. Instrument functions
+4. Register getters and setters
+6. OPL3Duo extensions
+5. Low level access
+
+## Project references
+1. Running OPL2 Audio Board examples on your OPL3 Duo!
+2. In-depth OPL2 and OPL3 programming guide
+2. Working with instruments
+3. Using the OPL3BankEditor
+4. DosBox configuration
