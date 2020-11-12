@@ -1,3 +1,15 @@
+## getNumChannels
+    byte getNumChannels();
+
+Get the number of channels for the OPL chip you're using. This gives you the `MAX_CHANNEL` as `getNumChannels() - 1`.
+<details>
+
+##### Returns
+`byte` The number of channels for the OPL implementation being used (9 for OPL2 or 36 for OPL3Duo)
+</details>
+
+
+
 ## playNote
     void OPL2::playNote(byte channel, byte octave, byte note);
 
