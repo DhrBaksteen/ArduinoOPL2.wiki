@@ -57,7 +57,7 @@ If the loaded instrument has its `instrument.type` to 0 or `INSTRUMENT_TYPE_MELO
 
 
 
-##setInstrument
+## setInstrument
     void OPL2::setInstrument(byte channel, Instrument instrument, float volume = 1.0);
 
 Set the given instrument to a certain channel. This will load all the operators of the channel with the instrument data.
