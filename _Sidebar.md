@@ -9,7 +9,7 @@
 3. [Instrument functions](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/API-Reference:-Instrument-functions)
 4. [Register getters and setters](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/API-Reference:-Register-getters-and-setters)
 6. OPL3Duo extensions
-5. Low level access
+5. [Low level access](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/API-Reference:-Low-level-access)
 
 ## Project references
 1. [Running OPL2 Audio Board example code on your OPL3 Duo!](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/Running-OPL2-Audio-Board-Example-Code-on-the-OPL3-Duo)
