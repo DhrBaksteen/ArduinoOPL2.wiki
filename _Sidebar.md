@@ -1,6 +1,6 @@
 ## Basics
 1. OPL2 Audio Board assembly guide
-2. [Connecting the OPL2 Audio Board](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/Connecting)
+2. [Connecting the OPL2 Audio Board](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/Connecting-the-OPL2-Audio-Board)
 3. Connecting the OPL3 Duo!
 4. Troubleshooting
 
