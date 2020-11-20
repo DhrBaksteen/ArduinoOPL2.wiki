@@ -10,7 +10,7 @@
 3. [Utility functions and helpers](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/API-Reference:-Utility-functions-and-helpers)
 4. [Instrument functions](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/API-Reference:-Instrument-functions)
 5. [Register getters and setters](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/API-Reference:-Register-getters-and-setters)
-6. OPL3Duo extensions
+6. [OPL3Duo extensions](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/OPL3Duo-Extensions)
 7. [Low level access](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/API-Reference:-Low-level-access)
 
 ## Project references
