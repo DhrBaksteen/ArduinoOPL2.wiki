@@ -5,7 +5,7 @@ Get the number of channels for the OPL chip you're using. This gives you the `MA
 <details>
 
 ##### Returns
-`byte` The number of channels for the OPL implementation being used (9 for OPL2 or 36 for OPL3Duo)
+`byte` The number of channels for the OPL implementation being used (9 for `OPL2` or 36 for `OPL3Duo`)
 </details>
 
 
