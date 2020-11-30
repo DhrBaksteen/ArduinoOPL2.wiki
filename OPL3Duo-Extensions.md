@@ -45,7 +45,7 @@ Get the number of channels that can be configured to work in 4-operator mode. Th
 
 
 ## get4OPControlChannel
-    byte get4OPControlChannel(byte channel4OP, byte index2OP = 0);
+    byte OPL3Duo::get4OPControlChannel(byte channel4OP, byte index2OP = 0);
 
 Get the channel number of one of the 2-operator channels that make up a 4-operator channel. By default this function returns the first 2-operator channel that is also in control of the frequency, key-on, panning, etc. of the 4-operator channel.
 <details>
@@ -63,8 +63,8 @@ Get the channel number of one of the 2-operator channels that make up a 4-operat
 
 
 ## isOPL3Enabled
-    bool isOPL3Enabled();
-    isOPL3Enabled(byte synthUnit);
+    bool OPL3Duo::isOPL3Enabled();
+    bool OPL3Duo::isOPL3Enabled(byte synthUnit);
 Returns wheter OPL3 mode is enabled on both synth chips or one of the two. Before any of the OPL3 functions can be used OPL3 mode must be enabled. After a reset the OPL3 chips of the OPL3 Duo! will be in OPL2 mode and this function will return `false`.
 <details>
 ##### Arguments
@@ -77,8 +77,8 @@ Returns wheter OPL3 mode is enabled on both synth chips or one of the two. Befor
 
 
 ## setOPL3Enabled
-    void setOPL3Enabled(bool enable);
-    void setOPL3Enabled(byte synthUnit, bool enable);
+    void OPL3Duo::setOPL3Enabled(bool enable);
+    void OPL3Duo::setOPL3Enabled(byte synthUnit, bool enable);
 
 Enable OPL3 function on both or one of two OPL3 chips. OPL3 mode must be enabled before any of the OPL3 extensions such as 4-operator mode can be used. After a reset both OPL3 chips of the OPL3 Duo! will have their OPL3 mode disabled and function as OPL2s.
 <details>
@@ -91,13 +91,13 @@ Enable OPL3 function on both or one of two OPL3 chips. OPL3 mode must be enabled
 
 
 ## is4OPChannelEnabled
-    bool is4OPChannelEnabled(byte channel4OP);
+    bool OPL3Duo::is4OPChannelEnabled(byte channel4OP);
 
 Return whether the given 4-operator channel is enabled (i.e. the two 2-operator channels making up the 4-operator channel have been grouped into a 4-operator channel).
 <details>
 
 ##### Arguments
-* `byte` `channel4OP` - The 4-operator channel index [`0`, `MAx_CHANNEL_4OP`] for which we want to know if 4-operator synthesis is enabled.
+* `byte` `channel4OP` - The 4-operator channel index [`0`, `MAX_CHANNEL_4OP`] for which we want to know if 4-operator synthesis is enabled.
 
 ##### Returns
 `bool` true if the given 4-operator channel is enabled.
@@ -106,13 +106,117 @@ Return whether the given 4-operator channel is enabled (i.e. the two 2-operator 
 
 
 ## set4OPChannelEnabled
-    void set4OPChannelEnabled(byte channel4OP, bool enable);
+    void OPL3Duo::set4OPChannelEnabled(byte channel4OP, bool enable);
 
 Enables or disables 4-operator synthesis for the given 4-operator channel. This effectively groups or ungroups the tow 2-operator channels that make up the 4-operator channel.
 <details>
 
 ##### Arguments
-* `byte` `channel4OP` - The 4-operator channel index [`0`, `MAx_CHANNEL_4OP`] that we want to enable or disable
-* `bool` `enable` - Enables 4-operator synthesis on the channel if `true`.
+* `byte` `channel4OP` - The 4-operator channel index [`0`, `MAX_CHANNEL_4OP`] that we want to enable or disable
+* `bool` `enable` - Enables 4-operator synthesis on the channel if `true`
 </details>
 
+
+
+
+## setAll4OPChannelsEnabled
+    void OPL3Duo::setAll4OPChannelsEnabled(bool enable);
+
+Enables or disables 4-operator synthesis for all 4-operator channels.
+<details>
+
+##### Arguments
+* `bool` `enable` - Enables 4-operator synthesis when `true`
+</details>
+
+
+
+## isPannedLeft
+    bool OPL3Duo::isPannedLeft (byte channel);
+
+Returns whether the given channel has the left panning bit enabled. In other words, if the left speaker will output sound.
+<details>
+
+##### Arguments
+* `byte` `channel` - The channel [`0`, `MAX_CHANNEL`] to get left panning
+
+##### Returns
+`bool` True if the panning bit for the left speaker is enabled
+</details>
+
+
+
+
+#### isPannedRight
+    bool OPL3Duo::isPannedRight(byte channel);
+
+Returns whether the given channel has the right panning bit enabled. In other words, if the right speaker will output sound.
+<details>
+
+##### Arguments
+* `byte` `channel` - The channel [`0`, `MAX_CHANNEL`] to get right panning
+
+##### Returns
+`bool` True if the panning bit for the right speaker is enabled
+</details>
+
+
+
+
+## setPanning
+    void OPL3Duo::setPanning(byte channel, bool left, bool right);
+
+Set the panning of the given channel.
+<details>
+
+#### Arguments
+* `byte` `channel` - The channel [`0`, `MAX_CHANNELS`] for which to set the panning
+* `bool` `left` - Enables the left speaker when `true`
+* `bool` `right` - Enables the right speaker when `true`
+</details>
+
+
+
+
+## get4OPSynthMode
+    byte OPL3Duo::get4OPSynthMode(byte channel4OP);
+
+The the 4-operator synthesizer configuration of the given 4-operator channel by examining the synth-mode of the two grouped 2-operator channels.
+<details>
+
+##### Arguments
+`byte` `channel4OP` - The 4-operator channel [`0`, `MAX_CHANNEL_4OP`] for which we want to know the synthesizer configuration
+
+##### Returns
+`byte` The synthesizer configuration
+
+<table>
+<tr><th>Value</th><th>Synth mode</th><th>Definition</th></tr>
+<td><td>0</td><td>FM - FM</td><td>`SYNTH_MODE_FM_FM`</td></tr>
+<td><td>1</td><td>FM - AM</td><td>`SYNTH_MODE_FM_AM`</td></tr>
+<td><td>2</td><td>AM - FM</td><td>`SYNTH_MODE_AM_FM`</td></tr>
+<td><td>3</td><td>AM - AM</td><td>`SYNTH_MODE_AM_AM`</td></tr>
+</table>
+</details>
+
+
+
+
+## set4OPSynthMode
+    void set4OPSynthMode(byte channel4OP, byte synthMode);
+
+Set the 4-operator synthesizer configuration of the given 4-operator channel.
+<details>
+
+##### Arguments
+`byte` `channel4OP` - The 4-operator channel [`0`, `MAX_CHANNEL_4OP`] for which we want to shange the synthesizer configuration
+`byte` `synthMode` - The synthesizer configuration to set:
+
+<table>
+<tr><th>Value</th><th>Synth mode</th><th>Definition</th></tr>
+<td><td>0</td><td>FM - FM</td><td>`SYNTH_MODE_FM_FM`</td></tr>
+<td><td>1</td><td>FM - AM</td><td>`SYNTH_MODE_FM_AM`</td></tr>
+<td><td>2</td><td>AM - FM</td><td>`SYNTH_MODE_AM_FM`</td></tr>
+<td><td>3</td><td>AM - AM</td><td>`SYNTH_MODE_AM_AM`</td></tr>
+</table>
+</details>
