@@ -192,10 +192,10 @@ The the 4-operator synthesizer configuration of the given 4-operator channel by 
 
 <table>
 <tr><th>Value</th><th>Synth mode</th><th>Definition</th></tr>
-<tr><td>0</td><td>FM - FM</td><td>`SYNTH_MODE_FM_FM`</td></tr>
-<tr><td>1</td><td>FM - AM</td><td>`SYNTH_MODE_FM_AM`</td></tr>
-<tr><td>2</td><td>AM - FM</td><td>`SYNTH_MODE_AM_FM`</td></tr>
-<tr><td>3</td><td>AM - AM</td><td>`SYNTH_MODE_AM_AM`</td></tr>
+<tr><td>0</td><td>FM - FM</td><td>SYNTH_MODE_FM_FM</td></tr>
+<tr><td>1</td><td>FM - AM</td><td>SYNTH_MODE_FM_AM</td></tr>
+<tr><td>2</td><td>AM - FM</td><td>SYNTH_MODE_AM_FM</td></tr>
+<tr><td>3</td><td>AM - AM</td><td>SYNTH_MODE_AM_AM</td></tr>
 </table>
 </details>
 
@@ -214,9 +214,9 @@ Set the 4-operator synthesizer configuration of the given 4-operator channel.
 
 <table>
 <tr><th>Value</th><th>Synth mode</th><th>Definition</th></tr>
-<tr><td>0</td><td>FM - FM</td><td>`SYNTH_MODE_FM_FM`</td></tr>
-<tr><td>1</td><td>FM - AM</td><td>`SYNTH_MODE_FM_AM`</td></tr>
-<tr><td>2</td><td>AM - FM</td><td>`SYNTH_MODE_AM_FM`</td></tr>
-<tr><td>3</td><td>AM - AM</td><td>`SYNTH_MODE_AM_AM`</td></tr>
+<tr><td>0</td><td>FM - FM</td><td>SYNTH_MODE_FM_FM</td></tr>
+<tr><td>1</td><td>FM - AM</td><td>SYNTH_MODE_FM_AM</td></tr>
+<tr><td>2</td><td>AM - FM</td><td>SYNTH_MODE_AM_FM</td></tr>
+<tr><td>3</td><td>AM - AM</td><td>SYNTH_MODE_AM_AM</td></tr>
 </table>
 </details>
