@@ -127,7 +127,8 @@ You can take your piano to the next level by adding some buttons and modifying t
 ## How does it work!?
 Let's have a deeper look at the code to figure out how this example works. 
 
-* We start bye creating instances of the OPL2 library, an instrument and the two touch sensor breakout boards.
+* We start by includeing the external files with the code for the sensors and the OPL2.
+* Then we create instances for the OPL2 library, an instrument and the two touch sensor breakout boards.
 * next we initialize an array with 9 elements that are all set to 255. Each entry in this array corresponds to a channel of the OPL2 chip. There are 9 channels and thus 9 entries. When we press a key on the piano we save the index of the key in this array, so we know which note is playing on which channel. Because the key indexes run from 0 to 23 we save a value of 255 in the array when a channel is not in use.
 * After the array you see that we initialize 3 variables to keep track of the current and previous state of the keys as well as a bit mask that we will look at later. The states are `unsigned long` variables because each needs to hold 24 bits to represent the key state.
 * The `setup()` function now initializes the OPL2 chip and the touch sensors. It also loads a piano instrument and assigns it to all 9 of the OPL2 channels.
