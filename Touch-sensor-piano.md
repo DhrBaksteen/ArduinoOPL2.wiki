@@ -139,7 +139,7 @@ Let's have a deeper look at the code to figure out how this example works.
 * Now we enter a for loop that will examine all keys
   * First we check if the key is currently pressed, while in the previous run of the `loop()` function it was not pressed. If this is the case then it means we need to start playing the note that belongs to the key by calling the `playNote(key)` function.
   * The following if statement checks the opposite case. if the key is currently not pressed, but in the previous run of the `loop()` function it was pressed then it means that the key was released and that we need to stop playing the  note by calling the `stopNote(key)` function.
-  * Lastly we shift the `bitMask` one bit to the left so in the next iteration of the for loop we will example the next key.
+  * Lastly we shift the `bitMask` one bit to the left (it's multiplied by 2) so in the next iteration of the for loop we will example the next key.
 * Lastly the `loop()` function sets the current keys state as the previous key state so that in the next run of `loop()` we can compare between the two runs.
 
 #### playNote
