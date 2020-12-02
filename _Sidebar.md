@@ -20,3 +20,4 @@
 4. [Working with instruments](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/Working-with-Instruments)
 5. [Using the OPL3BankEditor](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/Using-the-OPL3-Bank-Editor)
 6. [DosBox configuration](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/DosBox-configuration)
+7. [Bonus project: Touch sensor piano](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/Touch-sensor-piano)
