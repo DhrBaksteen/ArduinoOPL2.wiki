@@ -7,7 +7,7 @@ The OPL2 Audio Board can be used together with a lot of development platforms. B
 <tr><td>Teensy 2.0</td><td>9 (C6)</td><td>2 (B2)</td><td>10 (C7)</td><td>1 (B1)</td><td>8 (D3)</td></tr>
 <tr><td>Teensy++ 2.0</td><td>9 (E1)</td><td>22 (B2)</td><td>10 (C0)</td><td>21 (B1)</td><td>8 (E0)</td></tr>
 <tr><td>Teensy LC, 3.0 and later</td><td>9</td><td>11</td><td>10</td><td>13</td><td>8</td></tr>
-<tr><td>Raspberry Pi / Orange Pi<sup>3</sup></td><td>16</td><td>19</td><td>12</td><td>23</td><td>18</td></tr>
+<tr><td>Raspberry Pi / Orange Pi<sup>3</sup></td><td>16</td><td>19</td><td>15</td><td>23</td><td>13</td></tr>
 <tr><td>NodeMCU<sup>4</sup></td><td></td><td>D7</td><td></td><td>D5</td><td></td></tr>
 <tr><td>BBC Microbit</td><td>9</td><td>15</td><td>10</td><td>13</td><td>8</td></tr>
 </table>
