@@ -10,7 +10,7 @@ The structure of a transfer is as follows:
 </table>
 
 * A8 determines the bank of the OPL3 chip. For OPL2 this bit is always 0.
-* A9 determines the synth unit of the OPL3 Duo. 0 addresses the left chip, 1 addresses the right chip. For OPL2 this byte is left as 0.
+* A9 determines the synth unit of the OPL3 Duo. 0 addresses the left chip, 1 addresses the right chip. For OPL2 this bit is left as 0.
 
 ### Encoding
 Some example code on how a transfer can be encoded:
