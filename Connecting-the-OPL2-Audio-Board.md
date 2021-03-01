@@ -20,3 +20,15 @@ The OPL2 Audio Board can be used together with a lot of development platforms. B
 
 <sup>4</sup> - On NodeMCU you need to manually configure the `Reset`, `A0` and `Latch` pins. For example you can use digital pins 
 `2`, `4` and `0` for this. This corresponds to pins `D4`, `D2` and `D3` on the NodeMCU respectively.
+
+
+## Other platforms
+If your platform is not listed, but it is 100% Arduino compatible then you may still be able to use it with your OPL2 Audio Board board. 
+
+1. If your board uses 3.3v logic levels then I recommend connecting the VCC (+5v on older boards) of the OPL2 board with the 3.3v output of your development board.
+2. The SPI connections DATA and SHIFT of the OPL2 board should be connected to the MOSI and SCK pins respectively of the first SPI bus of your development board. These may simply be called MISO and SCK, or MISO0 and SCK0 for example.
+3. The remaining pins of the OPL2 board (A0, LATCH and RESET) can be connected to any free digital pins on your developement board. You can either look for the pins that are equivalent to the Arduino Uno pins from the table above, or you can map them to different pins when you create the OPL2 instance in the code. For example to map pin A0 to digital pin 0 on your development board, LATCH to pin 1 and RESET to pin 2 the library instance is created as follows:
+``` c++
+// OPL2(byte a0, byte latch, byte reset);
+OPL2 opl2(0, 1, 2);
+```
