@@ -1,4 +1,4 @@
-DosBox-X allows you to use your OPL2 Audio Board or OPL3 Duo! to play any OPL2 / OPL3 audio on the real hardware.
+DosBox-X allows you to use your OPL2 Audio Board or OPL3 Duo! to play any OPL2 / OPL3 audio on the real hardware. Use the following steps to configure for your OPL board.
 
 ## OPL2 Audio Board
 1. Connect the OPL2 Audio Board with your Arduino as normal
