@@ -11,6 +11,7 @@ DosBox-X allows you to use your OPL2 Audio Board or OPL3 Duo! to play any OPL2 /
    * oplport: The COM port used by your Arduino
 6. Save configuration and restart DosBox-X
 
+[[/images/dosboxx_opl2.jpg]]
 
 ## OPL3 Duo!
 1. Connect the OPL3 Duo! with your Arduino as normal
@@ -24,3 +25,5 @@ DosBox-X allows you to use your OPL2 Audio Board or OPL3 Duo! to play any OPL2 /
    * oplemu: `opl3duoboard`
    * oplport: The COM port used by your Arduino
 7. Save configuration and restart DosBox-X
+
+[[/images/dosboxx_opl3.jpg]]
