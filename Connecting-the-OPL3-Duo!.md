@@ -14,7 +14,7 @@ The OPL3 Duo! works on either 5v or 3.3v. Make sure that the VCC voltage matches
 
 <sup>2</sup> Teensy pinouts per board can be found at [https://www.pjrc.com/teensy/pinout.html](https://www.pjrc.com/teensy/pinout.html)
 
-<sup>3</sup> On Raspberry Pi and Orange Pi the 3.3v and GND pins are located at pin 1 and 6 respectively of the GPIO header. You can also run ./connecting to get the pinout specifically for your Pi. By default SPI is disabled on most PIs. You can enable it in config by running sudo raspi-config and enabling SPI in the 'Interfacing Options' menu.
+<sup>3</sup> On Raspberry Pi and Orange Pi the 3.3v and GND pins are located at pin 1 and 6 respectively of the GPIO header. You can also run ./connecting to get the pinout specifically for your Pi. By default SPI is disabled on most PIs. You can enable it in config by running sudo raspi-config and enabling SPI in the 'Interfacing Options' menu. Numbers shown in the table are the pin numbers of the GPIO header.
 
 4 - On NodeMCU you need to manually configure the pins that are left blank in the table. For example you can use pins `D4` through `D8`.
 
