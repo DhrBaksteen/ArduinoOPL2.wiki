@@ -16,8 +16,7 @@ DosBox-X allows you to use your OPL2 Audio Board or OPL3 Duo! to play any OPL2 /
 ## OPL3 Duo!
 1. Connect the OPL3 Duo! with your Arduino as normal
 2. Load the example from `OPL3Duo/SerialPassThrough`
-3. DosBox-X uses a different protocol ([Nuke.YKT](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/Nuke.YKT's-OPL3-protocol)) for the OPL3 Duo! board so the following variable needs to be changed in the code before you upload the sketch:
-   * change `#define NUKEKTPROTO 0` to `#define NUKEKTPROTO 1`
+3. DosBox-X uses a different protocol ([Nuke.YKT](https://github.com/DhrBaksteen/ArduinoOPL2/wiki/Nuke.YKT's-OPL3-protocol)) for the OPL3 Duo! board so the following must defined in the code before you upload the sketch: `#define NUKEKTPROTO`
 4. Take note of the serial port that your Arduino uses
 5. Start DosBox-X and press F11 + C to open the configuration screen
 6. Open the Sound Blaster configuration and enter the following:
